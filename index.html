@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Spree Showcase</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#16181d;--mut:#6b7280;--line:#e3e6ea;--acc:#0f7a5c;--acc2:#0b5c46;--warn:#b45309;--bad:#b91c1c;--chip:#eef2f0;--side:#14181f;--sideink:#cbd5e1}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1116;--card:#171c24;--ink:#e8ecf1;--mut:#9aa5b1;--line:#2a323e;--acc:#2fbf94;--acc2:#2fbf94;--chip:#1e2a26;--side:#0a0d12}}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit;min-height:36px}button{cursor:pointer}
+.banner{background:#fef3c7;color:#92400e;padding:10px 16px;font-size:13px;line-height:1.6;border-bottom:1px solid #f59e0b}
+@media(prefers-color-scheme:dark){.banner{background:#2b2110;color:#fbbf24}}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.brand{font-weight:800;font-size:20px}.brand span{color:var(--acc)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700}
+.tab.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+.hero{padding:8px 0 4px}.hero h1{margin:4px 0;font-size:clamp(24px,4vw,36px)}.hero p{color:var(--mut);line-height:1.7;max-width:760px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.toolbar input,.toolbar select{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.thumb{height:130px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;color:#fff;margin-bottom:10px}
+.price{font-weight:800;font-size:18px}.mut{color:var(--mut);font-size:13px;line-height:1.6}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--chip);font-size:12px;font-weight:700}
+.badge.ok{color:var(--acc)}.badge.mock{color:var(--warn)}.badge.block{color:var(--bad)}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:9px 16px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:var(--bad)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select,input[type=text],input[type=email],input[type=number]{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);color:var(--ink);width:100%}
+label{font-size:13px;font-weight:700;display:block;margin:10px 0 4px}
+.layout{display:grid;grid-template-columns:1fr 360px;gap:16px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.kpi b{font-size:24px;display:block}
+.side{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.side button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;font-weight:700}
+.side button.on{background:var(--side);color:#fff}
+.tot{display:flex;justify-content:space-between;padding:5px 0;font-size:14px}.tot.big{font-weight:800;font-size:17px;border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#111827;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;z-index:50;display:none;max-width:92vw;text-align:center}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.steps span{padding:5px 12px;border-radius:999px;background:var(--chip);font-size:13px;font-weight:700}.steps span.on{background:var(--acc);color:#fff}
+pre{background:#0b0f14;color:#a7f3d0;border-radius:12px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.6}
+.hide{display:none!important}
+@media(max-width:640px){table,thead,tbody,tr,td,th{display:block}thead{display:none}tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:6px}td{border:0}}
+</style>
+</head>
+<body>
+<div class="banner"><strong>誠實標示：</strong>本站依 Spree（spree/spree）公開 README／文件規格重現，<strong>不是原版軟體</strong>，未執行、未安裝原版程式。商品與訂單為示範資料，只存在本次瀏覽記憶體；付款為 mock，不會真的扣款。每項功能的重現程度見「覆蓋清單」。</div>
+<header class="top">
+  <div class="brand">Spree <span>Showcase</span> <span class="badge">Ruby 電商平台 · 約 15.9k 星</span></div>
+  <nav class="tabs">
+    <button class="tab on" data-view="shop">店面</button>
+    <button class="tab" data-view="admin">後台 Admin</button>
+    <button class="tab" data-view="cover">覆蓋清單</button>
+  </nav>
+</header>
+
+<main class="wrap">
+<!-- SHOP -->
+<section id="view-shop">
+  <div class="hero"><h1 id="storeName">示範商店</h1>
+  <p>原版定位：開源、可客製、模組化的電商平台，API-first，含購物車結帳、促銷折扣、禮品卡、全球商務（多幣別／多語言／分區運費）、多商店、響應式後台、訂單與售後管理。以下照此核心迴圈重現並可實際操作。</p></div>
+  <div class="layout">
+    <div>
+      <div class="toolbar">
+        <input id="q" type="text" placeholder="搜尋商品…" style="flex:1;min-width:160px;width:auto">
+        <select id="cat" style="width:auto"><option value="">全部分類</option></select>
+        <select id="sort" style="width:auto"><option value="">排序：預設</option><option value="lo">價格低→高</option><option value="hi">價格高→低</option></select>
+      </div>
+      <div class="grid" id="products"></div>
+    </div>
+    <aside class="card" id="cartCard">
+      <h2 style="margin:2px 0">購物車 <span class="badge" id="cartCount">0 件</span></h2>
+      <div id="cartItems"><p class="mut">購物車是空的，從左邊加入商品。</p></div>
+      <label>優惠碼（促銷）</label>
+      <div class="row"><input id="coupon" type="text" placeholder="試試 SPREE10 或 FREESHIP" style="flex:1;width:auto"><button class="btn ghost" id="applyCoupon">套用</button></div>
+      <p class="mut" id="couponMsg"></p>
+      <div id="totals"></div>
+      <div class="steps"><span id="st1" class="on">1 購物車</span><span id="st2">2 地址與配送</span><span id="st3">3 付款</span><span id="st4">4 完成</span></div>
+      <div id="checkoutBox" class="hide">
+        <label>姓名</label><input id="coName" type="text" placeholder="王小明">
+        <label>Email</label><input id="coEmail" type="email" placeholder="you@example.com">
+        <label>地址</label><input id="coAddr" type="text" placeholder="新北市三峽區…">
+        <label>配送方式</label>
+        <select id="shipMethod"><option value="60">宅配（NT$60）</option><option value="0">超商取貨（免運，滿千）</option><option value="150">快速宅配（NT$150）</option></select>
+        <label>付款方式 <span class="badge mock">mock</span></label>
+        <select id="payMethod"><option>信用卡（mock，不真扣款）</option><option>貨到付款</option><option>商店點數 Store Credit</option></select>
+        <p class="mut">原版支援 30+ 付款供應商整合；此處為 mock 子集。</p>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" id="checkoutBtn" disabled>前往結帳</button>
+        <button class="btn ghost hide" id="placeBtn">確認下單</button>
+      </div>
+      <p class="mut" id="orderMsg"></p>
+    </aside>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section id="view-admin" class="hide">
+  <div class="hero"><h1>後台 Admin Panel</h1><p>原版後台管理商品、使用者、訂單、退貨、出貨與更多。以下各區皆可操作，資料與店面共用同一份記憶體狀態：在店面下單，這裡立刻出現新訂單。</p></div>
+  <div class="kpis" id="kpis"></div>
+  <nav class="side" id="adminNav">
+    <button data-a="orders" class="on">訂單 Orders</button><button data-a="products">商品 Products</button>
+    <button data-a="promos">促銷 Promotions</button><button data-a="ship">出貨 Shipments</button>
+    <button data-a="customers">顧客 Customers</button><button data-a="settings">設定 Settings</button>
+    <button data-a="api">API（mock）</button>
+  </nav>
+  <div id="adminBody"></div>
+</section>
+
+<!-- COVERAGE -->
+<section id="view-cover" class="hide">
+  <div class="hero"><h1>覆蓋清單（依原版公開文件盤點）</h1>
+  <p>來源：spree/spree README 與 admin README 的功能條列。狀態分為：已重現（可操作）、子集（部分重現）、mock（模擬）、blocked（需原版後端／外部服務，本站做不到）。</p></div>
+  <div class="card"><table><thead><tr><th>#</th><th>原版功能</th><th>狀態</th><th>說明</th></tr></thead><tbody id="coverBody"></tbody></table></div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+var $=function(id){return document.getElementById(id)};
+var money=function(n){return "NT$"+Math.round(n).toLocaleString()};
+var state={
+ store:{name:"示範商店",taxRate:0.05,currency:"TWD"},
+ products:[
+  {id:1,name:"經典帆布托特包",cat:"配件",price:890,stock:24,color:"#0f7a5c",variants:["原色","黑色","橄欖綠"],desc:"厚磅帆布，內袋與磁扣。"},
+  {id:2,name:"不鏽鋼保溫瓶 750ml",cat:"生活",price:650,stock:40,color:"#2563eb",variants:["銀","霧黑","奶白"],desc:"真空雙層，保冷 24 小時。"},
+  {id:3,name:"機械鍵盤 87 鍵",cat:"3C",price:2890,stock:12,color:"#7c3aed",variants:["青軸","茶軸","紅軸"],desc:"PBT 鍵帽，熱插拔軸座。"},
+  {id:4,name:"有機棉素 T",cat:"服飾",price:590,stock:60,color:"#db2777",variants:["S","M","L","XL"],desc:"220g 重磅有機棉。"},
+  {id:5,name:"手沖咖啡組",cat:"生活",price:1580,stock:8,color:"#b45309",variants:["標準組","含磨豆機"],desc:"濾杯、分享壺、溫度計。"},
+  {id:6,name:"無線耳機 Pro",cat:"3C",price:3490,stock:3,color:"#0891b2",variants:["白","黑"],desc:"主動降噪，續航 30 小時。"}
+ ],
+ cart:[],coupon:null,
+ promos:[
+  {id:1,code:"SPREE10",name:"全站 9 折",type:"percent",value:10,active:true,uses:0},
+  {id:2,code:"FREESHIP",name:"免運費",type:"freeship",value:0,active:true,uses:0},
+  {id:3,code:"WELCOME200",name:"滿 2000 折 200",type:"fixed",value:200,min:2000,active:false,uses:0}
+ ],
+ orders:[
+  {no:"R1001",customer:"陳小華",email:"hua@example.com",items:"經典帆布托特包 ×1",total:935,status:"已出貨",pay:"已付款",ship:"宅配",tracking:"TW123456789",date:"2026-12-28"},
+  {no:"R1002",customer:"林大同",email:"lin@example.com",items:"機械鍵盤 87 鍵 ×1",total:3035,status:"待出貨",pay:"已付款",ship:"快速宅配",tracking:"",date:"2026-12-30"}
+ ],
+ customers:[
+  {name:"陳小華",email:"hua@example.com",orders:3,spent:4280},
+  {name:"林大同",email:"lin@example.com",orders:1,spent:3035}
+ ],
+ orderSeq:1003, adminTab:"orders"
+};
+function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2600)}
+/* tabs */
+document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){
+ document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+ ["shop","admin","cover"].forEach(function(v){$("view-"+v).classList.toggle("hide",v!==b.dataset.view)});
+ if(b.dataset.view==="admin")renderAdmin();
+}});
+/* products */
+function renderCats(){var cats=[...new Set(state.products.map(function(p){return p.cat}))];
+ $("cat").innerHTML='<option value="">全部分類</option>'+cats.map(function(c){return '<option>'+c+'</option>'}).join("")}
+function renderProducts(){
+ var q=$("q").value.trim(),cat=$("cat").value,sort=$("sort").value;
+ var list=state.products.filter(function(p){return(!q||p.name.indexOf(q)>-1)&&(!cat||p.cat===cat)});
+ if(sort==="lo")list.sort(function(a,b){return a.price-b.price});if(sort==="hi")list.sort(function(a,b){return b.price-a.price});
+ $("products").innerHTML=list.length?list.map(function(p){
+  return '<div class="card"><div class="thumb" style="background:'+p.color+'">'+p.name[0]+'</div>'+
+  '<span class="badge">'+p.cat+'</span> <span class="badge '+(p.stock>0?"ok":"block")+'">'+(p.stock>0?"庫存 "+p.stock:"缺貨")+'</span>'+
+  '<h3 style="margin:8px 0 2px">'+p.name+'</h3><p class="mut">'+p.desc+'</p><div class="price">'+money(p.price)+'</div>'+
+  '<label>規格 Variant</label><select id="var-'+p.id+'">'+p.variants.map(function(v){return "<option>"+v+"</option>"}).join("")+'</select>'+
+  '<div class="row" style="margin-top:10px"><input type="number" id="qty-'+p.id+'" value="1" min="1" max="'+p.stock+'" style="width:76px">'+
+  '<button class="btn" onclick="addCart('+p.id+')" '+(p.stock<1?"disabled":"")+'>加入購物車</button></div></div>'}).join("")
+  :'<p class="mut">沒有符合的商品。</p>';
+}
+window.addCart=function(id){
+ var p=state.products.find(function(x){return x.id===id});
+ var v=$("var-"+id).value,qty=Math.max(1,parseInt($("qty-"+id).value)||1);
+ if(qty>p.stock){toast("庫存只剩 "+p.stock+" 件");return}
+ var ex=state.cart.find(function(c){return c.id===id&&c.variant===v});
+ if(ex)ex.qty+=qty;else state.cart.push({id:id,name:p.name,variant:v,price:p.price,qty:qty});
+ toast("已加入："+p.name+"（"+v+"）×"+qty);renderCart();
+};
+function totals(){
+ var sub=state.cart.reduce(function(s,c){return s+c.price*c.qty},0);
+ var ship=state.cart.length?parseInt($("shipMethod").value):0;
+ if($("shipMethod").value==="0"&&sub<1000&&state.cart.length)ship=60;
+ var disc=0;
+ if(state.coupon){var pr=state.coupon;
+  if(pr.type==="percent")disc=sub*pr.value/100;
+  if(pr.type==="fixed"&&sub>=(pr.min||0))disc=pr.value;
+  if(pr.type==="freeship")ship=0;}
+ var tax=Math.max(0,sub-disc)*state.store.taxRate;
+ return{sub:sub,disc:disc,ship:ship,tax:tax,total:Math.max(0,sub-disc)+ship+tax};
+}
+function renderCart(){
+ var n=state.cart.reduce(function(s,c){return s+c.qty},0);
+ $("cartCount").textContent=n+" 件";
+ $("cartItems").innerHTML=state.cart.length?state.cart.map(function(c,i){
+  return '<div class="tot"><span>'+c.name+'（'+c.variant+'）×'+c.qty+'</span><span>'+money(c.price*c.qty)+
+  ' <button class="btn ghost" style="padding:2px 9px;min-height:32px" onclick="rmCart('+i+')">移除</button></span></div>'}).join("")
+  :'<p class="mut">購物車是空的，從左邊加入商品。</p>';
+ var t=totals();
+ $("totals").innerHTML='<div class="tot"><span>小計</span><span>'+money(t.sub)+'</span></div>'+
+ (t.disc?'<div class="tot"><span>促銷折扣（'+state.coupon.code+'）</span><span>−'+money(t.disc)+'</span></div>':"")+
+ '<div class="tot"><span>運費</span><span>'+money(t.ship)+'</span></div>'+
+ '<div class="tot"><span>稅金（'+(state.store.taxRate*100)+'%）</span><span>'+money(t.tax)+'</span></div>'+
+ '<div class="tot big"><span>總計</span><span>'+money(t.total)+'</span></div>';
+ $("checkoutBtn").disabled=!state.cart.length;
+}
+window.rmCart=function(i){state.cart.splice(i,1);renderCart()};
+$("applyCoupon").onclick=function(){
+ var code=$("coupon").value.trim().toUpperCase();
+ var pr=state.promos.find(function(p){return p.code===code});
+ if(!pr){$("couponMsg").textContent="找不到這個優惠碼。";state.coupon=null}
+ else if(!pr.active){$("couponMsg").textContent="此促銷目前未啟用（可在後台啟用）。";state.coupon=null}
+ else{state.coupon=pr;$("couponMsg").textContent="已套用："+pr.name}
+ renderCart();
+};
+$("shipMethod").onchange=renderCart;
+$("checkoutBtn").onclick=function(){
+ $("checkoutBox").classList.remove("hide");$("placeBtn").classList.remove("hide");
+ $("st1").classList.remove("on");$("st2").classList.add("on");$("st3").classList.add("on");
+ $("checkoutBtn").textContent="結帳資訊填寫中…";renderCart();
+};
+$("placeBtn").onclick=function(){
+ var name=$("coName").value.trim(),email=$("coEmail").value.trim(),addr=$("coAddr").value.trim();
+ if(!name||email.indexOf("@")<1||!addr){toast("請填姓名、正確 Email 與地址");return}
+ var t=totals();
+ state.cart.forEach(function(c){var p=state.products.find(function(x){return x.id===c.id});p.stock=Math.max(0,p.stock-c.qty)});
+ if(state.coupon)state.coupon.uses++;
+ var no="R"+(state.orderSeq++);
+ state.orders.unshift({no:no,customer:name,email:email,
+  items:state.cart.map(function(c){return c.name+"（"+c.variant+"）×"+c.qty}).join("、"),
+  total:Math.round(t.total),status:"待出貨",pay:$("payMethod").value.indexOf("貨到")>-1?"貨到付款":"已付款（mock）",
+  ship:$("shipMethod").selectedOptions[0].textContent,tracking:"",date:new Date().toISOString().slice(0,10)});
+ var cu=state.customers.find(function(c){return c.email===email});
+ if(cu){cu.orders++;cu.spent+=Math.round(t.total)}else state.customers.push({name:name,email:email,orders:1,spent:Math.round(t.total)});
+ state.cart=[];state.coupon=null;$("coupon").value="";$("couponMsg").textContent="";
+ $("st4").classList.add("on");
+ $("orderMsg").innerHTML="✅ 訂單 <b>"+no+"</b> 已建立，總計 "+money(t.total)+"。到「後台 → 訂單／出貨」可處理出貨。";
+ toast("下單成功 "+no);renderCart();renderProducts();
+};
+["q","cat","sort"].forEach(function(id){$(id).addEventListener("input",renderProducts);$(id).addEventListener("change",renderProducts)});
+/* admin */
+$("adminNav").querySelectorAll("button").forEach(function(b){b.onclick=function(){
+ state.adminTab=b.dataset.a;
+ $("adminNav").querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});
+ renderAdmin();}});
+function renderAdmin(){
+ var rev=state.orders.filter(function(o){return o.status!=="已取消"}).reduce(function(s,o){return s+o.total},0);
+ var pending=state.orders.filter(function(o){return o.status==="待出貨"}).length;
+ $("kpis").innerHTML=[["訂單數",state.orders.length],["營收（示範）",money(rev)],["待出貨",pending],["商品數",state.products.length],["顧客數",state.customers.length]]
+  .map(function(k){return '<div class="kpi"><span class="mut">'+k[0]+'</span><b>'+k[1]+'</b></div>'}).join("");
+ var b=$("adminBody"),tab=state.adminTab;
+ if(tab==="orders"||tab==="ship"){
+  b.innerHTML='<div class="card"><h3>'+(tab==="orders"?"訂單管理":"出貨管理 Shipments")+'</h3><table><thead><tr><th>訂單</th><th>顧客</th><th>品項</th><th>總計</th><th>付款</th><th>狀態</th><th>操作</th></tr></thead><tbody>'+
+  state.orders.map(function(o,i){return "<tr><td><b>"+o.no+"</b><br><span class='mut'>"+o.date+"</span></td><td>"+o.customer+"<br><span class='mut'>"+o.email+"</span></td><td>"+o.items+"<br><span class='mut'>"+o.ship+(o.tracking?" · 追蹤 "+o.tracking:"")+"</span></td><td>"+money(o.total)+"</td><td>"+o.pay+"</td><td><span class='badge'>"+o.status+"</span></td><td><div class='row'>"+
+   (o.status==="待出貨"?'<button class="btn" onclick="shipOrder('+i+')">出貨</button>':"")+
+   (o.status!=="已取消"&&o.status!=="已退款"?'<button class="btn ghost" onclick="refundOrder('+i+')">退貨／退款</button>':"")+
+   "</div></td></tr>"}).join("")+"</tbody></table></div>";
+ }
+ if(tab==="products"){
+  b.innerHTML='<div class="card"><h3>商品管理（改價／改庫存即時反映店面）</h3><table><thead><tr><th>商品</th><th>分類</th><th>價格</th><th>庫存</th><th>規格</th></tr></thead><tbody>'+
+  state.products.map(function(p){return "<tr><td><b>"+p.name+"</b></td><td>"+p.cat+"</td><td><input type='number' value='"+p.price+"' style='width:110px' onchange='editProduct("+p.id+",\"price\",this.value)'></td><td><input type='number' value='"+p.stock+"' style='width:90px' onchange='editProduct("+p.id+",\"stock\",this.value)'></td><td class='mut'>"+p.variants.join("、")+"</td></tr>"}).join("")+
+  '</tbody></table><h4>新增商品</h4><div class="row"><input id="npName" type="text" placeholder="商品名稱" style="flex:2;width:auto"><input id="npPrice" type="number" placeholder="價格" style="flex:1;width:auto"><input id="npStock" type="number" placeholder="庫存" style="flex:1;width:auto"><button class="btn" onclick="addProduct()">新增</button></div></div>';
+ }
+ if(tab==="promos"){
+  b.innerHTML='<div class="card"><h3>促銷 Promotions（啟用後店面優惠碼即生效）</h3><table><thead><tr><th>代碼</th><th>名稱</th><th>類型</th><th>已用</th><th>狀態</th><th>操作</th></tr></thead><tbody>'+
+  state.promos.map(function(p,i){return "<tr><td><b>"+p.code+"</b></td><td>"+p.name+"</td><td>"+p.type+"</td><td>"+p.uses+"</td><td><span class='badge "+(p.active?"ok":"mock")+"'>"+(p.active?"啟用":"停用")+"</span></td><td><button class='btn ghost' onclick='togglePromo("+i+")'>"+(p.active?"停用":"啟用")+"</button></td></tr>"}).join("")+
+  '</tbody></table><h4>新增促銷</h4><div class="row"><input id="prCode" type="text" placeholder="代碼，如 SALE20" style="flex:1;width:auto"><input id="prVal" type="number" placeholder="折扣 %" style="flex:1;width:auto"><button class="btn" onclick="addPromo()">新增 % 折扣</button></div></div>';
+ }
+ if(tab==="customers"){
+  b.innerHTML='<div class="card"><h3>顧客管理</h3><table><thead><tr><th>姓名</th><th>Email</th><th>訂單數</th><th>累計消費</th></tr></thead><tbody>'+
+  state.customers.map(function(c){return "<tr><td><b>"+c.name+"</b></td><td>"+c.email+"</td><td>"+c.orders+"</td><td>"+money(c.spent)+"</td></tr>"}).join("")+"</tbody></table></div>";
+ }
+ if(tab==="settings"){
+  b.innerHTML='<div class="card"><h3>商店設定 Settings</h3>'+
+  '<label>商店名稱</label><input id="setName" type="text" value="'+state.store.name+'">'+
+  '<label>稅率 %</label><input id="setTax" type="number" value="'+(state.store.taxRate*100)+'">'+
+  '<p class="mut">原版設定含付款方式、配送方式、稅務、庫存地點等；此處為子集，儲存後店面名稱與結帳稅金即時更新。</p>'+
+  '<button class="btn" onclick="saveSettings()">儲存設定</button></div>';
+ }
+ if(tab==="api"){
+  b.innerHTML='<div class="card"><h3>Storefront / Admin API <span class="badge mock">mock</span></h3><p class="mut">原版為 API-first，提供 Storefront 與 Admin API 及 Webhooks。以下為依目前記憶體資料產生的 mock 回應範例，非真實伺服器。</p>'+
+  '<div class="row"><button class="btn ghost" onclick="apiDemo(\'products\')">GET /api/v2/storefront/products</button><button class="btn ghost" onclick="apiDemo(\'orders\')">GET /api/v2/platform/orders</button></div><pre id="apiOut">按上方按鈕看 mock 回應</pre></div>';
+ }
+}
+window.shipOrder=function(i){var o=state.orders[i];o.status="已出貨";o.tracking="TW"+Math.floor(100000000+Math.random()*899999999);toast(o.no+" 已出貨，追蹤碼 "+o.tracking);renderAdmin()};
+window.refundOrder=function(i){var o=state.orders[i];o.status="已退款";o.pay="已退款（mock）";toast(o.no+" 已標記退貨／退款");renderAdmin()};
+window.editProduct=function(id,field,val){var p=state.products.find(function(x){return x.id===id});p[field]=Math.max(0,parseInt(val)||0);renderProducts();toast("已更新 "+p.name)};
+window.addProduct=function(){var n=$("npName").value.trim();if(!n){toast("請填商品名稱");return}
+ state.products.push({id:Date.now(),name:n,cat:"新品",price:parseInt($("npPrice").value)||0,stock:parseInt($("npStock").value)||0,color:"#334155",variants:["標準"],desc:"後台新增的示範商品。"});
+ renderCats();renderProducts();renderAdmin();toast("商品已新增，店面可見")};
+window.togglePromo=function(i){state.promos[i].active=!state.promos[i].active;renderAdmin();toast(state.promos[i].code+(state.promos[i].active?" 已啟用":" 已停用"))};
+window.addPromo=function(){var c=$("prCode").value.trim().toUpperCase(),v=parseInt($("prVal").value)||0;
+ if(!c||v<1||v>90){toast("請填代碼與 1–90 的折扣 %");return}
+ state.promos.push({id:Date.now(),code:c,name:"全站 "+(100-v)+" 折",type:"percent",value:v,active:true,uses:0});renderAdmin();toast("促銷 "+c+" 已建立")};
+window.saveSettings=function(){state.store.name=$("setName").value.trim()||state.store.name;
+ state.store.taxRate=Math.max(0,parseInt($("setTax").value)||0)/100;
+ $("storeName").textContent=state.store.name;renderCart();toast("設定已儲存")};
+window.apiDemo=function(kind){
+ var data=kind==="products"?{data:state.products.map(function(p){return{id:p.id,name:p.name,price:p.price,stock:p.stock}})}
+  :{data:state.orders.map(function(o){return{number:o.no,total:o.total,status:o.status}})};
+ $("apiOut").textContent=JSON.stringify(data,null,2)};
+/* coverage */
+var cover=[
+ ["商品與規格 Products / Variants","已重現","店面列表、分類、搜尋、排序、規格選擇、庫存顯示"],
+ ["購物車 Cart","已重現","加入／移除、數量、小計即時計算"],
+ ["結帳 Checkout","已重現","地址、配送方式、付款步驟與下單"],
+ ["促銷與優惠碼 Promotions","已重現","% 折扣、免運、滿額折；後台可啟停／新增"],
+ ["訂單管理 Orders","已重現","下單即建單，後台查單"],
+ ["出貨 Shipments","已重現","待出貨→出貨並產生追蹤碼（示範）"],
+ ["退貨與退款 Returns / Refunds","子集","後台標記退款狀態，無真實金流"],
+ ["後台儀表板 Dashboard / KPI","子集","訂單數、營收、待出貨等彙總"],
+ ["商品管理（後台 CRUD）","子集","改價、改庫存、新增商品"],
+ ["顧客管理 Customers","子集","列表與消費彙總，下單自動更新"],
+ ["庫存 Inventory","子集","下單扣庫存、缺貨停售；無多倉調撥"],
+ ["商店設定 Settings","子集","店名、稅率即時生效"],
+ ["付款供應商（30+ 整合）","mock","信用卡／貨到付款／Store Credit 皆為模擬"],
+ ["禮品卡 Gift Cards / Store Credits","mock","結帳選項示意，無真實餘額系統"],
+ ["Storefront / Admin API、Webhooks","mock","依記憶體資料產生範例回應"],
+ ["多商店 Multi-Store","blocked","需原版後端與多租戶架構"],
+ ["多幣別／多語言／分區運費（全球商務）","blocked","需原版稅務與地區設定"],
+ ["多供應商 Marketplace","blocked","需原版後端"],
+ ["內容管理 Pages / Menus","blocked","未重現 CMS"],
+ ["權限角色、擴充套件、客製化模組","blocked","需原版 Ruby on Rails 環境"]
+];
+$("coverBody").innerHTML=cover.map(function(c,i){
+ var cls=c[1]==="已重現"?"ok":c[1]==="blocked"?"block":"mock";
+ return "<tr><td>"+(i+1)+"</td><td><b>"+c[0]+"</b></td><td><span class='badge "+cls+"'>"+c[1]+"</span></td><td class='mut'>"+c[2]+"</td></tr>"}).join("");
+renderCats();renderProducts();renderCart();
+</script>
+</body>
+</html>
